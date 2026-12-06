@@ -148,13 +148,14 @@
   var qs = location.search.match(/scene=(\w+)/); if (qs && NAMES.indexOf(qs[1]) >= 0) scene = qs[1];   // (test : ?scene=parrain)
   var cv = $("fx"), cx = cv.getContext("2d"), W = 0, H = 0, K = 1, OX = 0, OY = 0, DATA = null;
   var IMG = {};
-  function img(src) { if (!IMG[src]) { var i = new Image(); i.src = "img/" + src; IMG[src] = i; } return IMG[src]; }
+  var V = "?v=" + Date.now();   // (anti-cache : toujours la dernière version des images et des fiches)
+  function img(src) { if (!IMG[src]) { var i = new Image(); i.src = "img/" + src + V; IMG[src] = i; } return IMG[src]; }
   function ready(i) { return i && i.complete && i.naturalWidth > 0; }
-  $("bgimg").src = "img/" + scene + ".jpg";
+  $("bgimg").src = "img/" + scene + ".jpg" + V;
   var HIDE = 0;
   if (!NOFRONT[scene]) {
     $("front").onload = function () { HIDE = hiddenBottom(this); layout(); };
-    $("front").src = "img/" + scene + "_front.png"; $("front").style.display = "block";
+    $("front").src = "img/" + scene + "_front.png" + V; $("front").style.display = "block";
   }
   // part du BAS de l'écran cachée par le calque de devant : on remonte ligne par ligne tant que plus de 12 %
   // de la largeur de l'écran est couverte (une ampoule ou un hélicoptère isolés ne comptent pas) ; 45 % au plus
@@ -235,7 +236,7 @@
       prep(); layout(); $("ticket").style.opacity = 1;
     };
     // (?v= : jamais l'ancienne fiche en cache)
-    x.open("GET", "img/" + scene + ".json?v=" + Date.now(), true); x.send();
+    x.open("GET", "img/" + scene + ".json" + V, true); x.send();
     setTimeout(function () { $("ticket").style.opacity = 1; }, 2500);
   })();
 
