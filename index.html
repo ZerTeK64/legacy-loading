@@ -35,6 +35,10 @@
   #ticket.free { left: 50%; top: 47%; width: 760px; max-width: 88vw; transform-origin: 50% 50%; -webkit-transform-origin: 50% 50%;
     transform: translate(-50%, -50%) rotate(-1.2deg) !important; -webkit-transform: translate(-50%, -50%) rotate(-1.2deg) !important;
     box-shadow: 12px 14px 0 rgba(0,0,0,.45); }
+  /* BAS DANS L'OMBRE (fond « ruelle ») : le bas du ticket est dans le noir ; quand le feu monte, sa lumière le dévoile peu à peu */
+  #shade { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 10; pointer-events: none; border-radius: 2px;
+    background: linear-gradient(0deg, rgba(4,4,12,.94) 0%, rgba(4,4,12,.7) 24%, rgba(4,4,12,.3) 46%, rgba(4,4,12,0) 66%); }
+  #ticket.fire #shade { display: block; }
   /* AMBIANCE DE NUIT (fond « ruelle ») : papier un peu moins lumineux et bleuté, comme le reste de la ruelle */
   #night { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 8; pointer-events: none; border-radius: 2px;
     background: rgba(60,72,140,.42); mix-blend-mode: multiply; }
@@ -109,6 +113,7 @@
   <div id="crt"></div>
   <div id="firelit"></div>
   <div id="night"></div>
+  <div id="shade"></div>
   <div class="stamp" id="stamp">BIENVENUE</div>
   <div class="brand">LEG<span>A</span>CY</div>
   <div class="sub" id="server">Serveur RP · Tycoon · Ville</div>
@@ -442,9 +447,16 @@
     if (DATA && DATA.fx) for (var i = 0; i < DATA.fx.length; i++) { var e = DATA.fx[i], fn = FX[e.type]; if (fn) fn(e, t, dt); }
     cx.globalAlpha = 1; cx.globalCompositeOperation = "source-over";
     // ticket éclairé par le feu : la lueur suit le vacillement des flammes (jamais éteinte)
-    if (fireLit && DATA && DATA.ticketfx === "fire") fireLit.style.opacity = (0.6 + 0.4 * wob(t * 1.4, 0.7)).toFixed(3);
+    if (fireLit && DATA && DATA.ticketfx === "fire") {
+      var fl = wob(t * 1.4, 0.7);   // (force du feu, 0 à 1 environ)
+      fireLit.style.opacity = (0.6 + 0.4 * fl).toFixed(3);
+      // l'ombre du bas recule quand les flammes montent, revient quand elles baissent (lent, sans à-coups)
+      var want = 1.1 - 0.55 * (0.5 + 0.5 * Math.sin(t * 0.45)) - 0.2 * fl;
+      shadeV += (want - shadeV) * Math.min(1, dt * 3);
+      shadeEl.style.opacity = Math.max(0.15, Math.min(1, shadeV)).toFixed(3);
+    }
   }
-  var fireLit = document.getElementById("firelit");
+  var fireLit = document.getElementById("firelit"), shadeEl = document.getElementById("shade"), shadeV = 1;
   requestAnimationFrame(frame);
 
   // ---------- les conseils qui tournent ----------
