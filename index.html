@@ -31,7 +31,7 @@
   /* posé DANS l'écran / le panneau de l'image (4 coins, perspective) ; « free » = au milieu si la fiche manque */
   #ticket { position: absolute; left: 0; top: 0; z-index: 2; width: 760px; background: var(--paper); border-radius: 2px;
     box-shadow: inset 0 0 8px 1px rgba(0,0,0,.28);
-    padding: 36px 46px 30px; opacity: 0; transition: opacity .8s; transform-origin: 0 0; -webkit-transform-origin: 0 0; }
+    padding: 36px 46px 30px; opacity: 0; transition: opacity .8s; overflow: hidden; transform-origin: 0 0; -webkit-transform-origin: 0 0; }
   #ticket.free { left: 50%; top: 47%; width: 760px; max-width: 88vw; transform-origin: 50% 50%; -webkit-transform-origin: 50% 50%;
     transform: translate(-50%, -50%) rotate(-1.2deg) !important; -webkit-transform: translate(-50%, -50%) rotate(-1.2deg) !important;
     box-shadow: 12px 14px 0 rgba(0,0,0,.45); }
@@ -77,7 +77,7 @@
     text-shadow: 0 1px 2px rgba(0, 0, 0, .85), 0 0 4px rgba(0, 0, 0, .6); }
   #status { margin-top: 10px; font-family: "Courier New", monospace; font-size: 13px; color: var(--inkSoft);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; height: 16px; }
-  #tip { margin-top: 18px; font-size: 19px; font-style: italic; min-height: 44px; transition: opacity .5s; }
+  #tip { margin-top: 18px; font-size: 19px; font-style: italic; min-height: 66px; transition: opacity .5s; }   /* (place pour 2 lignes : la hauteur du papier ne bouge pas) */
   #tip small { display: block; font-family: "Courier New", monospace; font-style: normal; font-weight: 700;
     font-size: 11px; letter-spacing: 3px; color: var(--accent); margin-bottom: 4px; }
   #foot { position: absolute; left: 18px; bottom: 16px; max-width: calc(68vw - 40px); text-align: left; font-family: "Courier New", monospace;
@@ -220,6 +220,7 @@
     var qw = (q[1][0] - q[0][0] + q[2][0] - q[3][0]) / 2, qh = (q[3][1] - q[0][1] + q[2][1] - q[1][1]) / 2;
     tk.className = DATA.kind === "tv" ? "screen tv" : "screen";   // (dans une télé : effet d'écran cathodique)
     tk.style.transform = tk.style.webkitTransform = "none";
+    tk.style.height = "auto";
     // si le calque de devant cache le bas de l'écran (voitures du coin…), le texte remonte au-dessus :
     // le papier remplit toujours l'écran, seule la marge du bas grandit (HIDE = part cachée en bas)
     var w = 760, pad = 0;
@@ -229,7 +230,9 @@
       w = Math.max(620, Math.min(1300, (base + pad) * qw / qh));
     }
     tk.style.width = w + "px"; tk.style.paddingBottom = (30 + pad) + "px";
-    var m = homography(w, tk.offsetHeight, q);
+    // hauteur FIGÉE : un conseil de 1 ou 2 lignes ne change plus la taille du papier (sinon le bas du panneau apparaît)
+    var th = tk.offsetHeight; tk.style.height = th + "px";
+    var m = homography(w, th, q);
     tk.style.transform = tk.style.webkitTransform = m;
   }
   function layout() {
