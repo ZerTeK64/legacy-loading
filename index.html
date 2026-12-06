@@ -234,7 +234,8 @@
       if (ready($("front"))) HIDE = hiddenBottom($("front"));
       prep(); layout(); $("ticket").style.opacity = 1;
     };
-    x.open("GET", "img/" + scene + ".json?v=" + Date.now(), true);   // (jamais l'ancienne fiche en cache) x.send();
+    // (?v= : jamais l'ancienne fiche en cache)
+    x.open("GET", "img/" + scene + ".json?v=" + Date.now(), true); x.send();
     setTimeout(function () { $("ticket").style.opacity = 1; }, 2500);
   })();
 
