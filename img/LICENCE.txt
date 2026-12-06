@@ -1,0 +1,18 @@
+IMAGES DE FOND DE L'ÉCRAN DE CHARGEMENT — ORIGINE ET LICENCE
+==============================================================
+
+Fichiers : ruelle.jpg, boulevard.jpg, coin.jpg, planque.jpg, toits.jpg, terrain.jpg, cites.jpg, parrain.jpg
+(+ <nom>.json : coins de la surface où le ticket est incrusté).
+
+Toutes ces images sont FABRIQUÉES PAR NOUS (aucune image téléchargée, aucun lien extérieur) :
+  - rendues dans Blender par les scripts de legacy_sources/deploy/loading/scenes/ (scene_<nom>.py,
+    outils communs toon_lib.py, finition finish.py) ;
+  - personnages, armes, voitures, hélicoptère, objets : modèles et textures de Garry's Mod / Half-Life 2 /
+    Counter-Strike: Source, lus directement dans les fichiers du jeu installé (déjà présents chez chaque joueur),
+    utilisés comme dans n'importe quelle affiche faite dans le jeu ;
+  - textures de décor (briques, asphalte, crépi, grillage, sol du terrain, vue de la ville, tags) : dessinées
+    par nous (scenes/make_tex.py, polices Windows) ;
+  - tags et noms visibles : INVENTÉS (KAZO, ZEKRO, LGC9, LEGACY, EL PADRINO) — aucun vrai gang, aucune vraie
+    marque, aucune vraie personne.
+
+Aucun téléchargement n'a été fait pour ces images.
