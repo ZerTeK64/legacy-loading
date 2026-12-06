@@ -332,7 +332,7 @@
     fire: function (e, t) {
       var n = e.ims.length, f = t * (e.fps || 12) + e.k, i0 = Math.floor(f) % n, i1 = (i0 + 1) % n, fr = f - Math.floor(f);
       var a0 = e.ims[i0], a1 = e.ims[i1]; if (!ready(a0) || !ready(a1)) return;
-      var w = 2 * e.size * K, h = w * a0.naturalHeight / a0.naturalWidth, an = e.anchor || [0.5, 0.805], p = P(e.x, e.y);
+      var w = 2 * e.size * K, h = w * a0.naturalHeight / a0.naturalWidth * (e.hscale || 1), an = e.anchor || [0.5, 0.805], p = P(e.x, e.y);
       var x = p[0] - an[0] * w, y = p[1] - an[1] * h;
       cx.globalAlpha = 1; cx.drawImage(a0, x, y, w, h);
       cx.globalAlpha = fr; cx.drawImage(a1, x, y, w, h);
