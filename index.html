@@ -35,6 +35,19 @@
   #ticket.free { left: 50%; top: 47%; width: 760px; max-width: 88vw; transform-origin: 50% 50%; -webkit-transform-origin: 50% 50%;
     transform: translate(-50%, -50%) rotate(-1.2deg) !important; -webkit-transform: translate(-50%, -50%) rotate(-1.2deg) !important;
     box-shadow: 12px 14px 0 rgba(0,0,0,.45); }
+  /* EFFET TÉLÉ (fond « tv ») : lignes de balayage, bords plus sombres, barre qui défile, luminosité qui tremble */
+  #crt { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 9; pointer-events: none; border-radius: 2px; overflow: hidden;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,.10) 0 2px, rgba(0,0,0,0) 2px 4px),
+                radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,.38) 100%); }
+  #crt::after { content: ""; position: absolute; left: 0; right: 0; height: 22%; top: -25%;
+    background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.10), rgba(255,255,255,0));
+    animation: roll 6s linear infinite; -webkit-animation: roll 6s linear infinite; }
+  @keyframes roll { from { top: -25% } to { top: 105% } }
+  @-webkit-keyframes roll { from { top: -25% } to { top: 105% } }
+  #ticket.tv #crt { display: block; }
+  #ticket.tv { animation: crtflick 4s steps(1) infinite; -webkit-animation: crtflick 4s steps(1) infinite; }
+  @keyframes crtflick { 0% { filter: brightness(1) } 47% { filter: brightness(.94) } 49% { filter: brightness(1.03) } 52% { filter: brightness(1) } 88% { filter: brightness(.97) } 90% { filter: brightness(1) } }
+  @-webkit-keyframes crtflick { 0% { -webkit-filter: brightness(1) } 47% { -webkit-filter: brightness(.94) } 49% { -webkit-filter: brightness(1.03) } 52% { -webkit-filter: brightness(1) } 88% { -webkit-filter: brightness(.97) } 90% { -webkit-filter: brightness(1) } }
   #ticket.screen::before { display: none; }   /* (dans un écran : pas de bande sombre en haut, le papier touche le rebord) */
   #ticket::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 7px; background: var(--ink); border-radius: 6px 6px 0 0; }
   .hole { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: rgba(0, 0, 0, .55); top: 162px; }
@@ -81,6 +94,7 @@
 <img id="bgimg" alt="">
 
 <div id="ticket">
+  <div id="crt"></div>
   <div class="stamp" id="stamp">BIENVENUE</div>
   <div class="brand">LEG<span>A</span>CY</div>
   <div class="sub" id="server">Serveur RP · Tycoon · Ville</div>
@@ -205,7 +219,7 @@
     var IN = 0;   // (un rien en retrait : le papier ne déborde jamais sur le rebord de l'écran / du cadre)
     for (i = 0; i < 4; i++) q.push([OX + (c[i][0] + (mx - c[i][0]) * IN * 2) * K, OY + (c[i][1] + (my - c[i][1]) * IN * 2) * K]);
     var qw = (q[1][0] - q[0][0] + q[2][0] - q[3][0]) / 2, qh = (q[3][1] - q[0][1] + q[2][1] - q[1][1]) / 2;
-    tk.className = "screen";
+    tk.className = DATA.kind === "tv" ? "screen tv" : "screen";   // (dans une télé : effet d'écran cathodique)
     tk.style.transform = tk.style.webkitTransform = "none";
     // si le calque de devant cache le bas de l'écran (voitures du coin…), le texte remonte au-dessus :
     // le papier remplit toujours l'écran, seule la marge du bas grandit (HIDE = part cachée en bas)
