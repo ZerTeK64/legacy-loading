@@ -48,15 +48,15 @@
   /* panneau peint VIEILLI par-dessus (calque fabriqué par make_affiche_usee.py) : éclats, rouille, raccords, bords salis */
   #torn { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 11; pointer-events: none; border-radius: 2px;
     background: url(img/fx/affiche_usee.png) 0 0 / 100% 100% no-repeat; }
-  #ticket.worn { filter: sepia(.4) saturate(.65) contrast(.9) brightness(.58); -webkit-filter: sepia(.4) saturate(.65) contrast(.9) brightness(.58); }   /* (couleurs passées au soleil) */
+  #ticket.worn { filter: sepia(.4) saturate(.6) contrast(.92) brightness(.34); -webkit-filter: sepia(.4) saturate(.6) contrast(.92) brightness(.34); }   /* (couleurs passées au soleil) */
   #ticket.worn #worn, #ticket.worn #torn { display: block; }
   /* PROJECTEURS + GYROPHARES (fond « coin ») : cônes de lumière chaude en haut, reflet rouge / bleu des voitures de police en bas */
   #spots { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 9; pointer-events: none; border-radius: 2px; overflow: hidden;
-    background: radial-gradient(ellipse 13% 38% at 10% -6%, rgba(255,226,190,.12), rgba(0,0,0,0) 100%),
-                radial-gradient(ellipse 13% 38% at 30% -6%, rgba(255,226,190,.12), rgba(0,0,0,0) 100%),
-                radial-gradient(ellipse 13% 38% at 50% -6%, rgba(255,226,190,.12), rgba(0,0,0,0) 100%),
-                radial-gradient(ellipse 13% 38% at 70% -6%, rgba(255,226,190,.12), rgba(0,0,0,0) 100%),
-                radial-gradient(ellipse 13% 38% at 90% -6%, rgba(255,226,190,.12), rgba(0,0,0,0) 100%),
+    background: radial-gradient(ellipse 13% 38% at 10% -6%, rgba(255,226,190,.05), rgba(0,0,0,0) 100%),
+                radial-gradient(ellipse 13% 38% at 30% -6%, rgba(255,226,190,.05), rgba(0,0,0,0) 100%),
+                radial-gradient(ellipse 13% 38% at 50% -6%, rgba(255,226,190,.05), rgba(0,0,0,0) 100%),
+                radial-gradient(ellipse 13% 38% at 70% -6%, rgba(255,226,190,.05), rgba(0,0,0,0) 100%),
+                radial-gradient(ellipse 13% 38% at 90% -6%, rgba(255,226,190,.05), rgba(0,0,0,0) 100%),
                 linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(20,10,40,.28) 100%);
     mix-blend-mode: screen; }
   #sirenR, #sirenB { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 9; pointer-events: none; border-radius: 2px; mix-blend-mode: multiply; }
