@@ -153,6 +153,5 @@
   }
  ],
  "mask": "coin_front.png",
- "ticketfx": "sirens",
- "worn": true
+ "ticketfx": "sirens"
 }
