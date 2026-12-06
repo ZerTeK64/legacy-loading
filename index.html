@@ -66,13 +66,13 @@
   #tip { margin-top: 18px; font-size: 19px; font-style: italic; min-height: 44px; transition: opacity .5s; }
   #tip small { display: block; font-family: "Courier New", monospace; font-style: normal; font-weight: 700;
     font-size: 11px; letter-spacing: 3px; color: var(--accent); margin-bottom: 4px; }
-  #foot { position: absolute; left: 50%; bottom: 16px; max-width: calc(100vw - 420px); overflow: hidden; text-overflow: ellipsis; transform: translateX(-50%); text-align: center; font-family: "Courier New", monospace;
-    font-size: 13px; letter-spacing: 3px; color: rgba(239, 230, 210, .85); text-transform: uppercase; background: rgba(13, 20, 36, .75);
-    padding: 6px 14px; border-radius: 3px; white-space: nowrap; }
+  #foot { position: absolute; left: 18px; bottom: 16px; max-width: calc(68vw - 40px); text-align: left; font-family: "Courier New", monospace;
+    font-size: 13px; letter-spacing: 2px; color: rgba(239, 230, 210, .85); text-transform: uppercase; background: rgba(13, 20, 36, .75);
+    padding: 6px 14px; border-radius: 3px; white-space: normal; line-height: 1.5; }
   /* musique : petite étiquette en bas à droite (clic = couper / remettre le son) */
   #music { position: absolute; right: 18px; bottom: 16px; background: var(--paper); color: var(--ink); border-radius: 4px;
     font-family: "Courier New", monospace; font-weight: 700; font-size: 13px; letter-spacing: 1px; padding: 7px 12px;
-    box-shadow: 5px 6px 0 rgba(0,0,0,.45); cursor: pointer; max-width: 46vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transform: rotate(1.5deg); }
+    box-shadow: 5px 6px 0 rgba(0,0,0,.45); cursor: pointer; max-width: 28vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transform: rotate(1.5deg); }
   #music b { color: var(--accent2); }
 </style>
 </head>
@@ -383,7 +383,7 @@
     var t = $("tipX"); t.parentNode.style.opacity = 0;
     setTimeout(function () { tipI = (tipI + 1) % L.tips.length; t.textContent = L.tips[tipI]; t.parentNode.style.opacity = 1; }, 450);
   }
-  applyLang(); $("tipX").textContent = L.tips[tipI]; setInterval(nextTip, 7000);
+  applyLang(); $("tipX").textContent = L.tips[tipI]; setInterval(nextTip, 11000);
 
   // ---------- la progression (appelée par Garry's Mod) ----------
   var total = 0, needed = 0, fake = 0;
