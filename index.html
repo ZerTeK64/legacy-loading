@@ -159,7 +159,7 @@
   var NOFRONT = { terrain: true };   // (rien ne passe devant le ticket sur le terrain)
   var scene = NAMES[Math.floor(Math.random() * NAMES.length)];
   var qs = location.search.match(/scene=(\w+)/); if (qs && NAMES.indexOf(qs[1]) >= 0) scene = qs[1];   // (test : ?scene=parrain)
-  var cv = $("fx"), cx = cv.getContext("2d"), W = 0, H = 0, K = 1, OX = 0, OY = 0, DATA = null;
+  var cv = $("fx"), cx = cv.getContext("2d"), W = 0, H = 0, K = 1, KX = 1, KY = 1, OX = 0, OY = 0, DATA = null;
   var IMG = {};
   var V = "?v=" + Date.now();   // (anti-cache : toujours la dernière version des images et des fiches)
   function img(src) { if (!IMG[src]) { var i = new Image(); i.src = "img/" + src + V; IMG[src] = i; } return IMG[src]; }
@@ -191,7 +191,7 @@
   }
 
   // place un calque 1920 x 1080 comme le fond
-  function fit(el) { el.style.left = OX + "px"; el.style.top = OY + "px"; el.style.width = 1920 * K + "px"; el.style.height = 1080 * K + "px"; }
+  function fit(el) { el.style.left = "0px"; el.style.top = "0px"; el.style.width = W + "px"; el.style.height = H + "px"; }
   // transformation (matrix3d) qui envoie le rectangle (0,0)-(w,h) sur 4 points quelconques
   function homography(w, h, q) {
     var src = [[0, 0], [w, 0], [w, h], [0, h]], A = [], b = [], i, j, k;
@@ -216,7 +216,7 @@
     var c = DATA.corners, q = [], i;
     var mx = (c[0][0] + c[1][0] + c[2][0] + c[3][0]) / 4, my = (c[0][1] + c[1][1] + c[2][1] + c[3][1]) / 4;
     var IN = 0;   // (un rien en retrait : le papier ne déborde jamais sur le rebord de l'écran / du cadre)
-    for (i = 0; i < 4; i++) q.push([OX + (c[i][0] + (mx - c[i][0]) * IN * 2) * K, OY + (c[i][1] + (my - c[i][1]) * IN * 2) * K]);
+    for (i = 0; i < 4; i++) q.push([(c[i][0] + (mx - c[i][0]) * IN * 2) * KX, (c[i][1] + (my - c[i][1]) * IN * 2) * KY]);
     var qw = (q[1][0] - q[0][0] + q[2][0] - q[3][0]) / 2, qh = (q[3][1] - q[0][1] + q[2][1] - q[1][1]) / 2;
     tk.className = DATA.kind === "tv" ? "screen tv" : "screen";   // (dans une télé : effet d'écran cathodique)
     tk.style.transform = tk.style.webkitTransform = "none";
@@ -234,8 +234,8 @@
   }
   function layout() {
     W = cv.width = window.innerWidth; H = cv.height = window.innerHeight;
-    // (l'image ENTIÈRE rentre toujours dans la fenêtre, centrée, jamais rognée ; s'il reste de la place : noir uni, jamais de flou)
-    K = Math.min(W / 1920, H / 1080); OX = (W - 1920 * K) / 2; OY = (H - 1080 * K) / 2;
+    // (l'image ENTIÈRE remplit EXACTEMENT la fenêtre : ni rognée, ni noir, ni flou ; en 16/9 = aucune déformation)
+    KX = W / 1920; KY = H / 1080; K = Math.sqrt(KX * KY); OX = 0; OY = 0;
     fit($("bgimg")); fit($("front")); placeTicket();
   }
   window.addEventListener("resize", layout);
@@ -256,7 +256,7 @@
 
   // ---------- LES EFFETS ANIMÉS (fx) ----------
   function R(a, b) { return a + Math.random() * (b - a); }
-  function P(x, y) { return [OX + x * K, OY + y * K]; }
+  function P(x, y) { return [x * KX, y * KY]; }
   function halo(x, y, r, col, a) {
     if (a <= 0.003 || r <= 0) return;
     var g = cx.createRadialGradient(x, y, 0, x, y, r);
