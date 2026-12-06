@@ -113,6 +113,18 @@
    "y": 285.3,
    "size": 7,
    "k": 5.1
+  },
+  {
+   "type": "haze",
+   "area": [
+    640,
+    300,
+    1240,
+    560
+   ],
+   "count": 3,
+   "size": 260,
+   "alpha": 0.3
   }
  ],
  "mask": "ruelle_front.png",
