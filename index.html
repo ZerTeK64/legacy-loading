@@ -566,8 +566,10 @@
     muted = !muted; if (!muted && au.paused) { try { au.play(); } catch (e) {} }
     $("trk").textContent = muted ? L.off : TRACKS[trk][1];
   });
-  document.addEventListener("mousedown", function () { if (!muted && au.paused) { try { au.play(); } catch (e) {} } });
-  playTrack();
+  document.addEventListener("mousedown", function () { if (MUSIC_ON && !muted && au.paused) { try { au.play(); } catch (e) {} } });
+  // MUSIQUE COUPÉE (demande du propriétaire, 06/12) : mettre MUSIC_ON = true pour la remettre
+  var MUSIC_ON = false;
+  if (MUSIC_ON) playTrack(); else $("music").style.display = "none";
 
   function GameDetails(servername, serverurl, mapname, maxplayers, steamid, gamemode, volume, language) {
     if (language) L = String(language).toLowerCase().indexOf("fr") === 0 ? T.fr : T.en;
