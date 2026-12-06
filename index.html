@@ -35,6 +35,19 @@
   #ticket.free { left: 50%; top: 47%; width: 760px; max-width: 88vw; transform-origin: 50% 50%; -webkit-transform-origin: 50% 50%;
     transform: translate(-50%, -50%) rotate(-1.2deg) !important; -webkit-transform: translate(-50%, -50%) rotate(-1.2deg) !important;
     box-shadow: 12px 14px 0 rgba(0,0,0,.45); }
+  /* PROJECTEURS + GYROPHARES (fond « coin ») : cônes de lumière chaude en haut, reflet rouge / bleu des voitures de police en bas */
+  #spots { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 9; pointer-events: none; border-radius: 2px; overflow: hidden;
+    background: radial-gradient(ellipse 13% 38% at 10% -6%, rgba(255,226,190,.55), rgba(0,0,0,0) 100%),
+                radial-gradient(ellipse 13% 38% at 30% -6%, rgba(255,226,190,.55), rgba(0,0,0,0) 100%),
+                radial-gradient(ellipse 13% 38% at 50% -6%, rgba(255,226,190,.55), rgba(0,0,0,0) 100%),
+                radial-gradient(ellipse 13% 38% at 70% -6%, rgba(255,226,190,.55), rgba(0,0,0,0) 100%),
+                radial-gradient(ellipse 13% 38% at 90% -6%, rgba(255,226,190,.55), rgba(0,0,0,0) 100%),
+                linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(20,10,40,.28) 100%);
+    mix-blend-mode: screen; }
+  #sirenR, #sirenB { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 9; pointer-events: none; border-radius: 2px; mix-blend-mode: multiply; }
+  #sirenR { background: radial-gradient(ellipse 60% 55% at 25% 110%, rgba(255,40,50,.75), rgba(255,255,255,0) 100%); }
+  #sirenB { background: radial-gradient(ellipse 60% 55% at 72% 110%, rgba(40,80,255,.75), rgba(255,255,255,0) 100%); }
+  #ticket.sirens #spots, #ticket.sirens #sirenR, #ticket.sirens #sirenB { display: block; }
   /* BAS DANS L'OMBRE (fond « ruelle ») : le bas du ticket est dans le noir ; quand le feu monte, sa lumière le dévoile peu à peu */
   #shade { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 10; pointer-events: none; border-radius: 2px;
     background: linear-gradient(0deg, rgba(3,3,10,1) 0%, rgba(3,3,10,.97) 22%, rgba(3,3,10,.8) 40%, rgba(3,3,10,.4) 58%, rgba(3,3,10,0) 78%); }
@@ -114,6 +127,9 @@
   <div id="firelit"></div>
   <div id="night"></div>
   <div id="shade"></div>
+  <div id="spots"></div>
+  <div id="sirenR"></div>
+  <div id="sirenB"></div>
   <div class="stamp" id="stamp">BIENVENUE</div>
   <div class="brand">LEG<span>A</span>CY</div>
   <div class="sub" id="server">Serveur RP · Tycoon · Ville</div>
@@ -238,7 +254,8 @@
     for (i = 0; i < 4; i++) q.push([(c[i][0] + (mx - c[i][0]) * IN * 2) * KX, (c[i][1] + (my - c[i][1]) * IN * 2) * KY]);
     var qw = (q[1][0] - q[0][0] + q[2][0] - q[3][0]) / 2, qh = (q[3][1] - q[0][1] + q[2][1] - q[1][1]) / 2;
     tk.className = DATA.kind === "tv" ? "screen tv" : "screen";
-    if (DATA.ticketfx === "fire") tk.className += " fire";   // (éclairé par le feu)   // (dans une télé : effet d'écran cathodique)
+    if (DATA.ticketfx === "fire") tk.className += " fire";   // (éclairé par le feu)
+    if (DATA.ticketfx === "sirens") tk.className += " sirens";   // (projecteurs + gyrophares)   // (dans une télé : effet d'écran cathodique)
     tk.style.transform = tk.style.webkitTransform = "none";
     tk.style.height = "auto";
     // si le calque de devant cache le bas de l'écran (voitures du coin…), le texte remonte au-dessus :
@@ -447,6 +464,13 @@
     if (DATA && DATA.fx) for (var i = 0; i < DATA.fx.length; i++) { var e = DATA.fx[i], fn = FX[e.type]; if (fn) fn(e, t, dt); }
     cx.globalAlpha = 1; cx.globalCompositeOperation = "source-over";
     // ticket éclairé par le feu : la lueur suit le vacillement des flammes (jamais éteinte)
+    if (DATA && DATA.ticketfx === "sirens") {
+      // rouge puis bleu, comme les gyrophares des voitures (jamais complètement éteint)
+      var sw = Math.sin(t * 5.2);
+      sirR.style.opacity = (0.15 + 0.85 * Math.max(0, sw)).toFixed(3);
+      sirB.style.opacity = (0.15 + 0.85 * Math.max(0, -sw)).toFixed(3);
+      spotEl.style.opacity = (0.9 + 0.1 * wob(t * 0.8, 2.1)).toFixed(3);
+    }
     if (fireLit && DATA && DATA.ticketfx === "fire") {
       var fl = wob(t * 1.4, 0.7);   // (force du feu, 0 à 1 environ)
       fireLit.style.opacity = (0.6 + 0.4 * fl).toFixed(3);
@@ -456,6 +480,7 @@
       shadeEl.style.opacity = Math.max(0.78, Math.min(1, shadeV)).toFixed(3);
     }
   }
+  var sirR = document.getElementById("sirenR"), sirB = document.getElementById("sirenB"), spotEl = document.getElementById("spots");
   var fireLit = document.getElementById("firelit"), shadeEl = document.getElementById("shade"), shadeV = 1;
   requestAnimationFrame(frame);
 

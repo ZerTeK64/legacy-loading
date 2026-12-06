@@ -152,5 +152,6 @@
    "size": 8.7
   }
  ],
- "mask": "coin_front.png"
+ "mask": "coin_front.png",
+ "ticketfx": "sirens"
 }
