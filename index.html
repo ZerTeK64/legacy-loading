@@ -35,6 +35,14 @@
   #ticket.free { left: 50%; top: 47%; width: 760px; max-width: 88vw; transform-origin: 50% 50%; -webkit-transform-origin: 50% 50%;
     transform: translate(-50%, -50%) rotate(-1.2deg) !important; -webkit-transform: translate(-50%, -50%) rotate(-1.2deg) !important;
     box-shadow: 12px 14px 0 rgba(0,0,0,.45); }
+  /* EFFET FEU (fond « ruelle ») : le ticket est éclairé par le baril à gauche ; la lueur orange vacille avec les flammes */
+  #firelit { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 9; pointer-events: none; border-radius: 2px; overflow: hidden;
+    background: radial-gradient(ellipse 95% 120% at -8% 105%, rgba(255,120,35,.55), rgba(255,140,50,.18) 55%, rgba(0,0,0,0) 80%),
+                radial-gradient(ellipse 80% 90% at 110% -10%, rgba(10,8,30,.30), rgba(0,0,0,0) 70%);
+    mix-blend-mode: multiply; }
+  #firelit::after { content: ""; position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse 70% 90% at -5% 100%, rgba(255,170,80,.22), rgba(0,0,0,0) 70%); mix-blend-mode: screen; }
+  #ticket.fire #firelit { display: block; }
   /* EFFET TÉLÉ (fond « tv ») : lignes de balayage, bords plus sombres, barre qui défile, luminosité qui tremble */
   #crt { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 9; pointer-events: none; border-radius: 2px; overflow: hidden;
     background: repeating-linear-gradient(0deg, rgba(0,0,0,.10) 0 2px, rgba(0,0,0,0) 2px 4px),
@@ -95,6 +103,7 @@
 
 <div id="ticket">
   <div id="crt"></div>
+  <div id="firelit"></div>
   <div class="stamp" id="stamp">BIENVENUE</div>
   <div class="brand">LEG<span>A</span>CY</div>
   <div class="sub" id="server">Serveur RP · Tycoon · Ville</div>
@@ -218,7 +227,8 @@
     var IN = 0;   // (un rien en retrait : le papier ne déborde jamais sur le rebord de l'écran / du cadre)
     for (i = 0; i < 4; i++) q.push([(c[i][0] + (mx - c[i][0]) * IN * 2) * KX, (c[i][1] + (my - c[i][1]) * IN * 2) * KY]);
     var qw = (q[1][0] - q[0][0] + q[2][0] - q[3][0]) / 2, qh = (q[3][1] - q[0][1] + q[2][1] - q[1][1]) / 2;
-    tk.className = DATA.kind === "tv" ? "screen tv" : "screen";   // (dans une télé : effet d'écran cathodique)
+    tk.className = DATA.kind === "tv" ? "screen tv" : "screen";
+    if (DATA.ticketfx === "fire") tk.className += " fire";   // (éclairé par le feu)   // (dans une télé : effet d'écran cathodique)
     tk.style.transform = tk.style.webkitTransform = "none";
     tk.style.height = "auto";
     // si le calque de devant cache le bas de l'écran (voitures du coin…), le texte remonte au-dessus :
@@ -411,7 +421,10 @@
     cx.clearRect(0, 0, W, H);
     if (DATA && DATA.fx) for (var i = 0; i < DATA.fx.length; i++) { var e = DATA.fx[i], fn = FX[e.type]; if (fn) fn(e, t, dt); }
     cx.globalAlpha = 1; cx.globalCompositeOperation = "source-over";
+    // ticket éclairé par le feu : la lueur suit le vacillement des flammes (jamais éteinte)
+    if (fireLit && DATA && DATA.ticketfx === "fire") fireLit.style.opacity = (0.6 + 0.4 * wob(t * 1.4, 0.7)).toFixed(3);
   }
+  var fireLit = document.getElementById("firelit");
   requestAnimationFrame(frame);
 
   // ---------- les conseils qui tournent ----------

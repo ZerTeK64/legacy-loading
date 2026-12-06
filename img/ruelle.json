@@ -46,7 +46,7 @@
    ],
    "fps": 12,
    "x": 20.0,
-   "y": 768.0,
+   "y": 760.0,
    "size": 150.0
   },
   {
@@ -115,5 +115,6 @@
    "k": 5.1
   }
  ],
- "mask": "ruelle_front.png"
+ "mask": "ruelle_front.png",
+ "ticketfx": "fire"
 }
