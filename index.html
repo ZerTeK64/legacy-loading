@@ -108,7 +108,6 @@
 <img id="front" alt="">
 <canvas id="fx"></canvas>
 <div id="music"><b>♪</b> <span id="trk">…</span></div>
-<div id="foot">Bienvenue dans la rue. Ici, on finit parrain… ou on ne finit pas.</div>
 
 <script>
   // ---------- textes (français / anglais, d'après la langue du jeu) ----------
@@ -148,7 +147,7 @@
   function $(id) { return document.getElementById(id); }
   function applyLang() {
     $("stamp").textContent = L.stamp; $("lMap").textContent = L.map; $("lFiles").textContent = L.files;
-    $("tipT").textContent = L.tip; $("foot").textContent = L.foot; $("status").textContent = L.conn;
+    $("tipT").textContent = L.tip; $("status").textContent = L.conn;
   }
 
   // ---------- LE DÉCOR : 7 images validées par le propriétaire (06/12, session Image), une au hasard ----------
