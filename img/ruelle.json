@@ -81,6 +81,38 @@
     1920,
     1080
    ]
+  },
+  {
+   "type": "bulb",
+   "color": "#FFD9A0",
+   "x": 744,
+   "y": 285,
+   "size": 7,
+   "k": 0.0
+  },
+  {
+   "type": "bulb",
+   "color": "#FFD9A0",
+   "x": 877.5,
+   "y": 287,
+   "size": 7,
+   "k": 1.7
+  },
+  {
+   "type": "bulb",
+   "color": "#FFD9A0",
+   "x": 1009,
+   "y": 286,
+   "size": 7,
+   "k": 3.4
+  },
+  {
+   "type": "bulb",
+   "color": "#FFD9A0",
+   "x": 1140.3,
+   "y": 285.3,
+   "size": 7,
+   "k": 5.1
   }
  ],
  "mask": "ruelle_front.png"
