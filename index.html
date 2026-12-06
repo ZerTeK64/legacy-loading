@@ -35,6 +35,15 @@
   #ticket.free { left: 50%; top: 47%; width: 760px; max-width: 88vw; transform-origin: 50% 50%; -webkit-transform-origin: 50% 50%;
     transform: translate(-50%, -50%) rotate(-1.2deg) !important; -webkit-transform: translate(-50%, -50%) rotate(-1.2deg) !important;
     box-shadow: 12px 14px 0 rgba(0,0,0,.45); }
+  /* PROJECTEUR DE L'HÉLICOPTÈRE (fond « toits ») : ticket dans la nuit, le faisceau le balaie lentement */
+  #ticket.heli { filter: brightness(.55) saturate(.8); -webkit-filter: brightness(.55) saturate(.8); }
+  #search { display: none; position: absolute; left: -30%; top: -30%; width: 160%; height: 160%; z-index: 9; pointer-events: none;
+    background: radial-gradient(ellipse 16% 24% at 50% 50%, rgba(255,250,225,.95), rgba(255,245,215,.5) 45%, rgba(0,0,0,0) 100%);
+    mix-blend-mode: screen; animation: sweep 9s ease-in-out infinite; -webkit-animation: sweep 9s ease-in-out infinite; }
+  #ticket.heli #search { display: block; }
+  #ticketclip { position: absolute; left: 0; top: 0; right: 0; bottom: 0; overflow: hidden; pointer-events: none; z-index: 9; border-radius: 2px; }
+  @keyframes sweep { 0% { transform: translate(18%, -12%) } 30% { transform: translate(-6%, 4%) } 55% { transform: translate(-20%, 10%) } 80% { transform: translate(4%, -2%) } 100% { transform: translate(18%, -12%) } }
+  @-webkit-keyframes sweep { 0% { -webkit-transform: translate(18%, -12%) } 30% { -webkit-transform: translate(-6%, 4%) } 55% { -webkit-transform: translate(-20%, 10%) } 80% { -webkit-transform: translate(4%, -2%) } 100% { -webkit-transform: translate(18%, -12%) } }
   /* PANCARTE PUBLICITAIRE ABÎMÉE (fond « coin ») : lés de papier collés (raccords), salissures, panneau peint vieilli */
   #worn { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 7; pointer-events: none; border-radius: 2px; overflow: hidden;
     background: linear-gradient(90deg, rgba(0,0,0,0) 24.7%, rgba(60,40,30,.22) 24.9%, rgba(255,255,255,.25) 25.15%, rgba(0,0,0,0) 25.4%,
@@ -145,6 +154,7 @@
   <div id="spots"></div>
   <div id="worn"></div>
   <div id="torn"></div>
+  <div id="ticketclip"><div id="search"></div></div>
   <div id="sirenR"></div>
   <div id="sirenB"></div>
   <div class="stamp" id="stamp">BIENVENUE</div>
@@ -273,7 +283,8 @@
     tk.className = DATA.kind === "tv" ? "screen tv" : "screen";
     if (DATA.ticketfx === "fire") tk.className += " fire";   // (éclairé par le feu)
     if (DATA.ticketfx === "sirens") tk.className += " sirens";   // (projecteurs + gyrophares)
-    if (DATA.worn) tk.className += " worn";   // (pancarte abîmée)   // (dans une télé : effet d'écran cathodique)
+    if (DATA.worn) tk.className += " worn";   // (pancarte abîmée)
+    if (DATA.ticketfx === "heli") tk.className += " heli";   // (projecteur de l'hélicoptère)   // (dans une télé : effet d'écran cathodique)
     tk.style.transform = tk.style.webkitTransform = "none";
     tk.style.height = "auto";
     // si le calque de devant cache le bas de l'écran (voitures du coin…), le texte remonte au-dessus :
@@ -344,8 +355,15 @@
   var FX = {
     // étoile qui scintille (par-dessus les étoiles fixes du jpg)
     twinkle: function (e, t) {
-      var p = P(e.x, e.y), a = 0.35 + 0.65 * Math.abs(Math.sin(t * e.speed * Math.PI + e.phase));
-      halo(p[0], p[1], e.size * K * 1.6, "rgba(255,255,255,1)", a * 0.9);
+      var p = P(e.x, e.y), a = Math.pow(Math.abs(Math.sin(t * e.speed * Math.PI + e.phase)), 3);
+      cx.globalCompositeOperation = "lighter";
+      halo(p[0], p[1], e.size * K * 2.4, "rgba(220,230,255,1)", 0.15 + a * 0.85);
+      if (a > 0.6) {   // (à son plus fort : petite croix de lumière, comme une vraie étoile qui scintille)
+        var L = e.size * K * 3.2 * a; cx.globalAlpha = (a - 0.6) * 2; cx.strokeStyle = "rgba(235,240,255,1)"; cx.lineWidth = Math.max(1, K);
+        cx.beginPath(); cx.moveTo(p[0] - L, p[1]); cx.lineTo(p[0] + L, p[1]); cx.moveTo(p[0], p[1] - L); cx.lineTo(p[0], p[1] + L); cx.stroke();
+        cx.globalAlpha = 1;
+      }
+      cx.globalCompositeOperation = "source-over";
     },
     // lumière qui s'allume et s'éteint (fenêtres, balise), avec un court fondu
     blink: function (e, t) {
