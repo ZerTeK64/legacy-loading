@@ -25,6 +25,8 @@
   /* ---------- LE DÉCOR : image de fond + calque de devant + effets (voir le script) ---------- */
   #bgimg, #front { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
   #front { display: none; z-index: 3; }
+  /* l'image ENTIÈRE est toujours visible (jamais coupée) ; si l'écran n'a pas la même forme, les côtés sont remplis par la même image floue */
+  #bgblur { position: absolute; top: -5%; left: -5%; width: 110%; height: 110%; object-fit: cover; filter: blur(28px) brightness(.45); -webkit-filter: blur(28px) brightness(.45); }
   #fx { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; z-index: 4; pointer-events: none; }
   #music, #foot { z-index: 5; }
   /* ---------- LE TICKET (thème du serveur) ---------- */
@@ -91,6 +93,7 @@
 </style>
 </head>
 <body>
+<img id="bgblur" alt="">
 <img id="bgimg" alt="">
 
 <div id="ticket">
@@ -164,7 +167,7 @@
   var V = "?v=" + Date.now();   // (anti-cache : toujours la dernière version des images et des fiches)
   function img(src) { if (!IMG[src]) { var i = new Image(); i.src = "img/" + src + V; IMG[src] = i; } return IMG[src]; }
   function ready(i) { return i && i.complete && i.naturalWidth > 0; }
-  $("bgimg").src = "img/" + scene + ".jpg" + V;
+  $("bgimg").src = $("bgblur").src = "img/" + scene + ".jpg" + V;
   var HIDE = 0;
   if (!NOFRONT[scene]) {
     $("front").onload = function () { HIDE = hiddenBottom(this); layout(); };
@@ -234,7 +237,8 @@
   }
   function layout() {
     W = cv.width = window.innerWidth; H = cv.height = window.innerHeight;
-    K = Math.max(W / 1920, H / 1080); OX = (W - 1920 * K) / 2; OY = (H - 1080 * K) / 2;
+    // (image entière, jamais coupée, centrée)
+    K = Math.min(W / 1920, H / 1080); OX = (W - 1920 * K) / 2; OY = (H - 1080 * K) / 2;
     fit($("bgimg")); fit($("front")); placeTicket();
   }
   window.addEventListener("resize", layout);
