@@ -19,5 +19,138 @@
    684.3
   ]
  ],
- "safe": true
+ "safe": true,
+ "fx": [
+  {
+   "type": "siren",
+   "x": 1078.1,
+   "y": 608.0,
+   "size": 50.8
+  },
+  {
+   "type": "siren",
+   "x": 776.5,
+   "y": 607.3,
+   "size": 43.0
+  },
+  {
+   "type": "papers",
+   "count": 3,
+   "wind": 1,
+   "area": [
+    0,
+    778,
+    1920,
+    1080
+   ]
+  },
+  {
+   "type": "leaves",
+   "count": 5,
+   "wind": 1,
+   "area": [
+    0,
+    648,
+    1920,
+    1080
+   ]
+  },
+  {
+   "type": "twinkle",
+   "speed": 1.69,
+   "phase": 1.27,
+   "x": 491.2,
+   "y": 12.2,
+   "size": 4.7
+  },
+  {
+   "type": "twinkle",
+   "speed": 1.6,
+   "phase": 5.71,
+   "x": 1387.0,
+   "y": 140.3,
+   "size": 5.9
+  },
+  {
+   "type": "twinkle",
+   "speed": 1.35,
+   "phase": 0.07,
+   "x": 1387.5,
+   "y": 76.2,
+   "size": 4.7
+  },
+  {
+   "type": "twinkle",
+   "speed": 1.32,
+   "phase": 1.55,
+   "x": 456.2,
+   "y": 11.7,
+   "size": 5.9
+  },
+  {
+   "type": "twinkle",
+   "speed": 1.31,
+   "phase": 2.83,
+   "x": 1398.1,
+   "y": 25.8,
+   "size": 4.0
+  },
+  {
+   "type": "twinkle",
+   "speed": 1.35,
+   "phase": 4.04,
+   "x": 1371.6,
+   "y": 47.7,
+   "size": 4.0
+  },
+  {
+   "type": "twinkle",
+   "speed": 1.02,
+   "phase": 0.1,
+   "x": 479.3,
+   "y": 3.8,
+   "size": 4.7
+  },
+  {
+   "type": "twinkle",
+   "speed": 0.98,
+   "phase": 1.75,
+   "x": 1372.8,
+   "y": 200.1,
+   "size": 5.9
+  },
+  {
+   "type": "twinkle",
+   "speed": 1.39,
+   "phase": 0.07,
+   "x": 1399.9,
+   "y": 32.6,
+   "size": 8.7
+  },
+  {
+   "type": "twinkle",
+   "speed": 1.65,
+   "phase": 0.68,
+   "x": 1383.7,
+   "y": 148.3,
+   "size": 8.7
+  },
+  {
+   "type": "twinkle",
+   "speed": 2.07,
+   "phase": 4.61,
+   "x": 485.7,
+   "y": 8.3,
+   "size": 4.7
+  },
+  {
+   "type": "twinkle",
+   "speed": 0.65,
+   "phase": 0.05,
+   "x": 1406.0,
+   "y": 83.9,
+   "size": 8.7
+  }
+ ],
+ "mask": "coin_front.png"
 }

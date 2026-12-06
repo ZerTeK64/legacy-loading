@@ -19,5 +19,69 @@
    593.0
   ]
  ],
- "safe": true
+ "safe": true,
+ "fx": [
+  {
+   "type": "flicker",
+   "color": "#FF8A30",
+   "x": 9.9,
+   "y": 644.6,
+   "size": 533.3
+  },
+  {
+   "type": "fire",
+   "frames": [
+    "fx/feu_1.png",
+    "fx/feu_2.png",
+    "fx/feu_3.png",
+    "fx/feu_4.png",
+    "fx/feu_5.png",
+    "fx/feu_6.png",
+    "fx/feu_7.png",
+    "fx/feu_8.png"
+   ],
+   "anchor": [
+    0.5,
+    0.805
+   ],
+   "fps": 12,
+   "x": 6.7,
+   "y": 778.6,
+   "size": 214.0
+  },
+  {
+   "type": "sparks",
+   "sprite": "fx/etincelle.png",
+   "rate": 6,
+   "spread": 1.0,
+   "rise": 1.0,
+   "x": 11.0,
+   "y": 600.1,
+   "size": 124.3
+  },
+  {
+   "type": "embers",
+   "x": 14.1,
+   "y": 467.3,
+   "size": 123.9
+  },
+  {
+   "type": "smoke",
+   "x": 19.4,
+   "y": 247.9,
+   "size": 228.8
+  },
+  {
+   "type": "papers",
+   "count": 2,
+   "wind": -1,
+   "area": [
+    0,
+    810,
+    1920,
+    1080
+   ]
+  }
+ ],
+ "mask": "ruelle_front.png"
 }

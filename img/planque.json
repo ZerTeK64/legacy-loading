@@ -19,5 +19,15 @@
    647.2
   ]
  ],
- "safe": true
+ "safe": true,
+ "fx": [
+  {
+   "type": "flicker",
+   "color": "#A8C8FF",
+   "x": 960.0,
+   "y": 426.3,
+   "size": 569.4
+  }
+ ],
+ "mask": "planque_front.png"
 }

@@ -1,8 +1,9 @@
 IMAGES DE FOND DE L'ÉCRAN DE CHARGEMENT — ORIGINE ET LICENCE
 ==============================================================
 
-Fichiers : ruelle.jpg, boulevard.jpg, coin.jpg, planque.jpg, toits.jpg, terrain.jpg, cites.jpg, parrain.jpg
-(+ <nom>.json : coins de la surface où le ticket est incrusté).
+Fichiers : ruelle.jpg, coin.jpg, planque.jpg, toits.jpg, terrain.jpg, cites.jpg, parrain.jpg
+(+ <nom>.json : coins de la surface où le ticket est incrusté, « mask » et « fx » ;
+ <nom>_front.png : ce qui passe devant le ticket ; fx/*.png : feuilles, papiers, fumée, braise animés par la page).
 
 Toutes ces images sont FABRIQUÉES PAR NOUS (aucune image téléchargée, aucun lien extérieur) :
   - rendues dans Blender par les scripts de legacy_sources/deploy/loading/scenes/ (scene_<nom>.py,
@@ -12,6 +13,11 @@ Toutes ces images sont FABRIQUÉES PAR NOUS (aucune image téléchargée, aucun 
     utilisés comme dans n'importe quelle affiche faite dans le jeu ;
   - textures de décor (briques, asphalte, crépi, grillage, sol du terrain, vue de la ville, tags) : dessinées
     par nous (scenes/make_tex.py, polices Windows) ;
+  - motif cachemire des bandanas, feuilles, papiers, fumée, braise (fx/) : dessinés par nous (make_tex.py) ;
+  - pigeons (modèle pigeon de HL2), policiers (modèles de joueur Barney / police urbaine du jeu), billets qui
+    volent (texture « money » du jeu) : lus dans les fichiers du jeu installé, comme les autres modèles ;
+  - linge du fil (simulation de tissu Blender), feu du baril, étoiles, gyrophares : fabriqués par nous dans
+    toon_lib.py (aucune image extérieure) ;
   - tags et noms visibles : INVENTÉS (KAZO, ZEKRO, LGC9, LEGACY, EL PADRINO) — aucun vrai gang, aucune vraie
     marque, aucune vraie personne.
 
