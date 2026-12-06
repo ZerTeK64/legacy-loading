@@ -217,7 +217,7 @@
   // (4 coins de <nom>.json, perspective exacte par matrix3d) -> img/<nom>_front.png (ce qui passe DEVANT
   // le ticket) -> les EFFETS animés (canvas, champ « fx » du json). Coordonnées des json = pixels de l'image
   // 1920 x 1080, mises à l'échelle comme le fond (« cover » : l'image remplit tout l'écran, centrée).
-  var NAMES = ["ruelle", "coin", "planque", "terrain", "cites", "parrain"];
+  var NAMES = ["ruelle", "coin", "planque"];   // (choix du propriétaire, 06/12 : seulement ces 3 fonds)
   var NOFRONT = { terrain: true };   // (rien ne passe devant le ticket sur le terrain)
   var scene = NAMES[Math.floor(Math.random() * NAMES.length)];
   var qs = location.search.match(/scene=(\w+)/); if (qs && NAMES.indexOf(qs[1]) >= 0) scene = qs[1];   // (test : ?scene=parrain)
