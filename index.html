@@ -567,8 +567,8 @@
     $("trk").textContent = muted ? L.off : TRACKS[trk][1];
   });
   document.addEventListener("mousedown", function () { if (MUSIC_ON && !muted && au.paused) { try { au.play(); } catch (e) {} } });
-  // MUSIQUE COUPÉE (demande du propriétaire, 06/12) : mettre MUSIC_ON = true pour la remettre
-  var MUSIC_ON = false;
+  // MUSIQUE : coupée le 06/12, REMISE le 08/12 (demande du propriétaire) ; false = la couper
+  var MUSIC_ON = true;
   if (MUSIC_ON) playTrack(); else $("music").style.display = "none";
 
   function GameDetails(servername, serverurl, mapname, maxplayers, steamid, gamemode, volume, language) {
